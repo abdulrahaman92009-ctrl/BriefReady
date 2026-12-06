@@ -111,20 +111,12 @@ def render_three_cards_html(report: BriefReadyReport) -> str:
     vague_li = make_list(report.vague_terms, "No vague terms flagged")
 
     return (
-        f"<div class='br-summary-strip'>"
-        f"<div><span class='sum-badge'>EXECUTIVE AUDIT</span> {report.summary}</div>"
-        f"<span class='br-risk-pill risk-{report.risk_level.lower()}'>● {report.risk_level.upper()} RISK</span>"
-        f"</div>"
+        f"<div class='br-summary-strip'><div><span class='sum-badge'>EXECUTIVE AUDIT</span> {report.summary}</div>"
+        f"<span class='br-risk-pill risk-{report.risk_level.lower()}'>● {report.risk_level.upper()} RISK</span></div>"
         f"<div class='br-cards-grid'>"
-        f"<div class='br-term-card card-clear'>"
-        f"<div class='card-head'><span class='badge-icon icon-clear'>✓</span><div><div class='card-title'>Clear terms</div><div class='card-sub'>Well defined &amp; verified</div></div></div>"
-        f"<hr class='card-divider'/><ul class='term-list'>{clear_li}</ul></div>"
-        f"<div class='br-term-card card-unclear'>"
-        f"<div class='card-head'><span class='badge-icon icon-unclear'>!</span><div><div class='card-title'>Unclear terms</div><div class='card-sub'>Needs scope &amp; detail</div></div></div>"
-        f"<hr class='card-divider'/><ul class='term-list'>{unclear_li}</ul></div>"
-        f"<div class='br-term-card card-vague'>"
-        f"<div class='card-head'><span class='badge-icon icon-vague'>?</span><div><div class='card-title'>Vague terms</div><div class='card-sub'>Subjective / too broad</div></div></div>"
-        f"<hr class='card-divider'/><ul class='term-list'>{vague_li}</ul></div>"
+        f"<div class='br-term-card card-clear'><div class='card-head'><span class='badge-icon icon-clear'>✓</span><div><div class='card-title'>Clear terms</div><div class='card-sub'>Well defined &amp; verified</div></div></div><hr class='card-divider'/><ul class='term-list'>{clear_li}</ul></div>"
+        f"<div class='br-term-card card-unclear'><div class='card-head'><span class='badge-icon icon-unclear'>!</span><div><div class='card-title'>Unclear terms</div><div class='card-sub'>Needs scope &amp; detail</div></div></div><hr class='card-divider'/><ul class='term-list'>{unclear_li}</ul></div>"
+        f"<div class='br-term-card card-vague'><div class='card-head'><span class='badge-icon icon-vague'>?</span><div><div class='card-title'>Vague terms</div><div class='card-sub'>Subjective / too broad</div></div></div><hr class='card-divider'/><ul class='term-list'>{vague_li}</ul></div>"
         f"</div>"
     )
 
@@ -163,11 +155,11 @@ HERO_BANNER_HTML = "<div class='br-hero'><div class='br-logo-3d' style='font-siz
 
 THINKING_HTML = "<div class='br-thinking'><span>Forensic Analysis &amp; Thinking</span><span class='br-bounce'>✨ 🔍</span></div>"
 
-CUSTOM_CSS = """
-@import url('https://googleapis.com');
-body, .gradio-container { background: radial-gradient(ellipse at top, #131B2E 0%, #090D16 70%) !important; font-family: 'Plus Jakarta Sans', sans-serif !important; color: #F1F5F9 !important; }
-.progress-text, .meta-text { display: none !important; }
-.br-hero { background: linear-gradient(125deg, #17153B, #2E236C, #1D4ED8, #0F766E); border-radius: 22px; padding: 22px 30px; display: flex; align-items: center; gap: 22px; box-shadow: 0 20px 44px rgba(15, 23, 42, 0.55); border: 1px solid rgba(129, 140, 248, 0.35); margin-bottom: 18px; }
-.br-divider { width: 1.5px; height: 50px; background: rgba(255,255,255,0.25); }
-.br-brand { font-size: 34px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-.brand-white { color: #FFFFFF; } .brand-accent { color: #67E8F9; }
+CUSTOM_CSS = (
+    "@import url('https://googleapis.com');"
+    "body, .gradio-container { background: radial-gradient(ellipse at top, #131B2E 0%, #090D16 70%) !important; font-family: 'Plus Jakarta Sans', sans-serif !important; color: #F1F5F9 !important; }"
+    ".progress-text, .meta-text { display: none !important; }"
+    ".br-hero { background: linear-gradient(125deg, #17153B, #2E236C, #1D4ED8, #0F766E); border-radius: 22px; padding: 22px 30px; display: flex; align-items: center; gap: 22px; box-shadow: 0 20px 44px rgba(15, 23, 42, 0.55); border: 1px solid rgba(129, 140, 248, 0.35); margin-bottom: 18px; }"
+    ".br-divider { width: 1.5px; height: 50px; background: rgba(255,255,255,0.25); }"
+    ".br-brand { font-size: 34px; font-weight: 800; display: flex; align-items: center; gap: 8px; }"
+    ".brand-white { color: #FFFFFF; } .brand-accent { color: #67E8F9; }"
