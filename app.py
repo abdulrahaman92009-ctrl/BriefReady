@@ -159,24 +159,15 @@ def ask_general_gemini(history: list, prompt: str, file_paths: list) -> str:
     res = _call_with_fallback(contents, config)
     return res.text or "No response generated."
 
-HERO_BANNER_HTML = (
-    "<div class='br-hero'>"
-    "<div class='br-logo-3d'>"
-    "<svg width='56' height='56' viewBox='0 0 64 64' fill='none' xmlns='http://w3.org'>"
-    "<rect x='8' y='18' width='44' height='36' rx='11' fill='#6366F1'/>"
-    "<path d='M8 28C8 24.6863 10.6863 22 14 22H46C49.3137 22 52 24.6863 52 28V46C52 50.4183 48.4183 54 44 54H16C11.5817 54 8 50.4183 8 46V28Z' fill='#F8FAFC' fill-opacity='0.94'/>"
-    "<path d='M11 26L30 39L49 26' stroke='#4338CA' stroke-width='3' stroke-linecap='round'/>"
-    "<path d='M53 6L55 11L60 13L55 15L53 20L51 15L46 13L51 11L53 6Z' fill='#FDE047'/>"
-    "</svg></div>"
-    "<div class='br-divider'></div>"
-    "<div class='br-hero-text'>"
-    "<div class='br-brand'><span class='brand-white'>Brief</span><span class='brand-accent'>Ready</span> <span class='pro-tag'>AI</span></div>"
-    "<div class='br-tagline'>Understand the message. Identify uncertainty. Make informed decisions.</div>"
-    "</div></div>"
-)
+HERO_BANNER_HTML = "<div class='br-hero'><div class='br-logo-3d' style='font-size:40px;'>✉️✨</div><div class='br-divider'></div><div class='br-hero-text'><div class='br-brand'><span class='brand-white'>Brief</span><span class='brand-accent'>Ready</span><span class='pro-tag'>AI</span></div><div class='br-tagline'>Understand the message. Identify uncertainty. Make informed decisions.</div></div></div>"
 
 THINKING_HTML = "<div class='br-thinking'><span>Forensic Analysis &amp; Thinking</span><span class='br-bounce'>✨ 🔍</span></div>"
 
-CUSTOM_CSS = (
-    "@import url('https://googleapis.com');"
-    "body, .gradio-container { background: radial-gradient(ellipse at top, #131B2E 0%, #090D16 70%) !important; font-family: 'Plus Jakarta Sans', sans-serif !important; color: #F1F5F9 !important; }"
+CUSTOM_CSS = """
+@import url('https://googleapis.com');
+body, .gradio-container { background: radial-gradient(ellipse at top, #131B2E 0%, #090D16 70%) !important; font-family: 'Plus Jakarta Sans', sans-serif !important; color: #F1F5F9 !important; }
+.progress-text, .meta-text { display: none !important; }
+.br-hero { background: linear-gradient(125deg, #17153B, #2E236C, #1D4ED8, #0F766E); border-radius: 22px; padding: 22px 30px; display: flex; align-items: center; gap: 22px; box-shadow: 0 20px 44px rgba(15, 23, 42, 0.55); border: 1px solid rgba(129, 140, 248, 0.35); margin-bottom: 18px; }
+.br-divider { width: 1.5px; height: 50px; background: rgba(255,255,255,0.25); }
+.br-brand { font-size: 34px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.brand-white { color: #FFFFFF; } .brand-accent { color: #67E8F9; }
